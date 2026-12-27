@@ -24,6 +24,7 @@
     <nav class="nav-links" aria-label="Main">
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
+      <a data-beta href="#beta">Beta</a>
       <a href="/support">Support</a>
     </nav>
     <a class="btn btn-small appstore-link" data-appstore href="#get">Coming soon</a>
@@ -34,6 +35,7 @@
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-copy">
+        <a class="beta-pill" data-beta href="#beta">Now accepting beta testers <span aria-hidden="true">→</span></a>
         <p class="eyebrow">Pokémon TCG · Magic: The Gathering</p>
         <h1>Scan your cards.<br><span class="accent">Know what they’re worth.</span></h1>
         <p class="lede">Point your iPhone at a card. Dragon Den identifies the exact printing, adds it to your collection, and tracks its price over time, so you always know what your binder is worth.</p>
@@ -131,6 +133,32 @@
     </div>
   </section>
 
+  <section class="section alt" id="beta" data-beta>
+    <div class="wrap center">
+      <p class="eyebrow">Now accepting beta testers</p>
+      <h2>Try Dragon Den before anyone else.</h2>
+      <p class="notify-lede">Scan your own cards, tell us what works and what doesn’t, and help shape the app before it launches. Testing is free. All you need is an iPhone and some Pokémon or Magic cards.</p>
+      <form class="notify-form" id="beta-form" novalidate>
+        <fieldset class="beta-games">
+          <legend>Which cards do you collect?</legend>
+          <label><input type="radio" name="games" value="pokemon"><span>Pokémon</span></label>
+          <label><input type="radio" name="games" value="magic"><span>Magic</span></label>
+          <label><input type="radio" name="games" value="both"><span>Both</span></label>
+        </fieldset>
+        <div class="notify-row">
+          <label class="sr-only" for="beta-email">Email address for your invite</label>
+          <input id="beta-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+          <button class="btn btn-primary" type="submit">Join the beta</button>
+        </div>
+        <!-- Keep this sentence identical to BETA_CONSENT_TEXT in supabase/functions/_shared/waitlist.ts -->
+        <label class="notify-consent"><input type="checkbox" name="consent" required> <span>Email me about testing Dragon Den, including a TestFlight invite from Apple. I have an iPhone and I’m 13 or older. I can leave any time.</span></label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <p class="notify-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="fineprint">We invite testers in small groups, so your invite may take a while. <a href="/privacy">Privacy Policy</a></p>
+    </div>
+  </section>
+
   <section class="section cta-final" id="notify">
     <div class="wrap center">
       <h2>Your collection, finally counted.</h2>
@@ -144,7 +172,7 @@
         <!-- Keep this sentence identical to WAITLIST_CONSENT_TEXT in supabase/functions/_shared/waitlist.ts -->
         <label class="notify-consent"><input type="checkbox" name="consent" required> <span>Email me when Dragon Den launches, plus occasional news and tips. I’m 13 or older. Unsubscribe any time.</span></label>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <p class="notify-status" id="notify-status" role="status" aria-live="polite"></p>
+        <p class="notify-status" role="status" aria-live="polite"></p>
       </form>
       <p class="fineprint">We only use your email for Dragon Den news. <a href="/privacy">Privacy Policy</a> · Questions? <a href="mailto:admin@dragondenapp.com">admin@dragondenapp.com</a></p>
     </div>
@@ -194,32 +222,54 @@
     }
   });
 
-  // ── Launch sign-up ("notify me", later the newsletter) ───────────────────
+  // ── Beta testers ──────────────────────────────────────────────────────────
+  // Set to false to stop taking testers: hides the section and the links to it.
+  const BETA_OPEN = true;
+  if (!BETA_OPEN) document.querySelectorAll('[data-beta]').forEach((el) => el.remove());
+
+  // ── Sign-up forms: beta testers, and launch news (later the newsletter) ──
   const SIGNUP_URL = 'https://qpfxeuzlflwfruvjwvtr.supabase.co/functions/v1/waitlist-signup';
-  const form = document.getElementById('notify-form');
-  const status = document.getElementById('notify-status');
-  const button = form.querySelector('button[type=submit]');
-  const show = (msg, kind) => { status.textContent = msg; status.dataset.kind = kind || ''; };
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = form.email.value.trim();
-    if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email)) { show('Please enter a valid email address.', 'error'); form.email.focus(); return; }
-    if (!form.consent.checked) { show('Please tick the box so we can email you.', 'error'); return; }
-    button.disabled = true; show('Signing you up…');
-    try {
-      const res = await fetch(SIGNUP_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, consent: true, website: form.website.value, source: 'website' }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data?.error?.message || 'Couldn’t sign you up right now. Please try again later.');
-      form.innerHTML = '<p class="notify-done">🐉 You’re on the list! We’ll email you when Dragon Den launches.</p>';
-    } catch (err) {
-      show(err.message || 'Couldn’t sign you up right now. Please try again later.', 'error');
-      button.disabled = false;
-    }
-  });
+  const TRY_LATER = 'Couldn’t sign you up right now. Please try again later.';
+  function setUpForm(id, extraFields, doneText) {
+    const form = document.getElementById(id);
+    if (!form) return;
+    const status = form.querySelector('.notify-status');
+    const button = form.querySelector('button[type=submit]');
+    const show = (msg, kind) => { status.textContent = msg; status.dataset.kind = kind || ''; };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const extra = extraFields(form);
+      if (extra.error) { show(extra.error, 'error'); return; }
+      const email = form.email.value.trim();
+      if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email)) { show('Please enter a valid email address.', 'error'); form.email.focus(); return; }
+      if (!form.consent.checked) { show('Please tick the box so we can email you.', 'error'); return; }
+      button.disabled = true; show('Signing you up…');
+      try {
+        const res = await fetch(SIGNUP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, consent: true, website: form.website.value, ...extra }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error?.message || TRY_LATER);
+        const done = document.createElement('p');
+        done.className = 'notify-done';
+        done.setAttribute('role', 'status');
+        done.textContent = doneText;
+        form.replaceChildren(done);
+      } catch (err) {
+        // fetch() throws a TypeError with a technical message when there's no connection
+        show(err instanceof TypeError ? TRY_LATER : err.message || TRY_LATER, 'error');
+        button.disabled = false;
+      }
+    });
+  }
+  setUpForm('notify-form', () => ({ source: 'website' }), '🐉 You’re on the list! We’ll email you when Dragon Den launches.');
+  setUpForm(
+    'beta-form',
+    (form) => (form.games.value ? { list: 'beta', games: form.games.value } : { error: 'Please choose which cards you collect.' }),
+    '🐉 Thanks for signing up to test! We’ll email you when your spot opens.',
+  );
 </script>
 </body>
 </html>
