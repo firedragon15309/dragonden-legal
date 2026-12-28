@@ -45,6 +45,7 @@
   <li><strong>Supabase</strong>: database, sign-in, private photo storage and server functions, and the website sign-up lists.</li>
   <li><strong>Anthropic</strong> (Claude): when you scan, the card photo is sent to Anthropic’s AI to read the card. Under Anthropic’s commercial terms, it does not use this data to train its models.</li>
   <li><strong>RevenueCat</strong>: manages subscriptions. It receives an anonymous account ID and Apple purchase records.</li>
+  <li><strong>Cloudflare</strong> (Turnstile): checks that website sign-ups come from real people, not bots. See “Our website” below.</li>
   <li><strong>Apple</strong>: Sign in with Apple and App Store payments. If we invite you to test the app, we give Apple your email address so TestFlight can send the invite.</li>
   <li><strong>Email delivery</strong>: sends your sign-in codes, and launch or news emails if you signed up for them.</li>
   <li><strong>Card data and price sources</strong> (TCGdex, Scryfall, JustTCG, PokemonPriceTracker): receive only card names, numbers and identifiers, never information about you.</li>
@@ -68,7 +69,9 @@
 <p>Deleting your account does not cancel an App Store subscription. Cancel it in your iPhone’s Settings → your name → Subscriptions.</p>
 
 <h2>Our website</h2>
-<p>dragondenapp.com doesn’t use cookies, analytics, ads or tracking of any kind. The site is hosted by GitHub Pages, which, like any web host, may briefly log technical details such as your IP address to keep the service running and secure. If you sign up for launch news or to test the app, the form sends only what you enter and your consent to Supabase, as described above.</p>
+<p>dragondenapp.com doesn’t use cookies, analytics, ads or tracking across other websites. The site is hosted by GitHub Pages, which, like any web host, may briefly log technical details such as your IP address to keep the service running and secure. If you sign up for launch news or to test the app, the form sends only what you enter your consent and the result of the bot check to Supabase, as described above.</p>
+<p><strong>Bot protection.</strong> When you start filling in a sign-up form, the page loads Cloudflare Turnstile, which checks that you’re a real person. Cloudflare receives technical details such as your IP address and browser type, but not the email address you enter. Cloudflare uses them to block bots and to improve its bot detection, as described in the <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</a>. If you don’t use a sign-up form, Turnstile isn’t loaded.</p>
+<p>To limit repeated sign-ups, we also keep a one-way scrambled code (a hash) made from your IP address. We don’t store the IP address itself, we keep the code separately from your sign-up, and we delete it after about a day.</p>
 
 <h2>Children</h2>
 <p>Dragon Den is not directed to children under 13, and we don’t knowingly collect personal information from them. If you believe a child under 13 has an account, contact us and we’ll delete it.</p>

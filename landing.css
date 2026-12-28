@@ -110,6 +110,7 @@ h3 { font-size: 20px; margin: 0 0 8px; letter-spacing: -0.2px; }
 .notify-row .btn { flex: none; }
 .notify-consent { display: flex; gap: 10px; align-items: flex-start; margin: 14px 4px 0; color: var(--muted); font-size: 14px; line-height: 1.45; cursor: pointer; }
 .notify-consent input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--accent); flex: none; }
+.turnstile:not(:empty) { margin: 14px 0 0; }
 .notify-status { min-height: 1.4em; margin: 10px 4px 0; font-size: 15px; color: var(--muted); }
 .notify-status[data-kind="error"] { color: #FF8787; }
 .notify-done { text-align: center; font-size: 19px; font-weight: 700; padding: 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }

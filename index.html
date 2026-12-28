@@ -155,6 +155,7 @@
         <!-- Keep this sentence identical to BETA_CONSENT_TEXT in supabase/functions/_shared/waitlist.ts -->
         <label class="notify-consent"><input type="checkbox" name="consent" required> <span>Email me about testing Dragon Den, including a TestFlight invite from Apple. I have an iPhone and I’m 13 or older. I can leave any time.</span></label>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <div class="turnstile"></div>
         <p class="notify-status" role="status" aria-live="polite"></p>
       </form>
       <p class="fineprint">We invite testers in small groups, so your invite may take a while. <a href="/privacy">Privacy Policy</a></p>
@@ -174,6 +175,7 @@
         <!-- Keep this sentence identical to WAITLIST_CONSENT_TEXT in supabase/functions/_shared/waitlist.ts -->
         <label class="notify-consent"><input type="checkbox" name="consent" required> <span>Email me when Dragon Den launches, plus occasional news, tips and deals, including offers from other companies. Some links may earn Dragon Den a commission. I’m 13 or older. Unsubscribe any time.</span></label>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <div class="turnstile"></div>
         <p class="notify-status" role="status" aria-live="polite"></p>
       </form>
       <p class="fineprint">We only use your email to send what you signed up for, and we never sell it. <a href="/privacy">Privacy Policy</a> · Questions? <a href="mailto:admin@dragondenapp.com">admin@dragondenapp.com</a></p>
@@ -232,12 +234,71 @@
   // ── Sign-up forms: beta testers, and launch news (later the newsletter) ──
   const SIGNUP_URL = 'https://qpfxeuzlflwfruvjwvtr.supabase.co/functions/v1/waitlist-signup';
   const TRY_LATER = 'Couldn’t sign you up right now. Please try again later.';
-  function setUpForm(id, extraFields, doneText) {
+  const TICK_BOX = 'One quick check: please tick the box above.';
+  // Cloudflare Turnstile checks that a real person is signing up. This key is public; the secret one is in Supabase.
+  // Loaded only when someone starts filling in a form, so other visitors never contact Cloudflare.
+  const TURNSTILE_SITE_KEY = '0x4AAAAAAHE18RWcAxhIavLc';
+  let turnstileLoading;
+  function loadTurnstile() {
+    turnstileLoading ??= new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.onload = () => resolve(window.turnstile);
+      script.onerror = () => { turnstileLoading = undefined; script.remove(); reject(new Error(TRY_LATER)); };
+      document.head.append(script);
+    });
+    return turnstileLoading;
+  }
+
+  // Runs the check for one form. token() waits for the result; again() starts a new check, because each works only once.
+  function visitorCheck(form, action, show) {
+    const box = form.querySelector('.turnstile');
+    let widget, token = '', failed = false, asking = false, waiting = [];
+    const settle = () => { waiting.forEach((done) => done()); waiting = []; };
+    const start = async () => {
+      const turnstile = await loadTurnstile();
+      if (widget !== undefined) return;
+      widget = turnstile.render(box, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action,
+        theme: 'dark',
+        size: form.clientWidth < 300 ? 'compact' : 'flexible',
+        appearance: 'interaction-only', // stays hidden unless the visitor has to tick a box
+        callback: (t) => { token = t; failed = false; settle(); },
+        'expired-callback': () => { token = ''; },
+        'error-callback': () => { token = ''; failed = true; settle(); return true; },
+        'before-interactive-callback': () => { asking = true; if (waiting.length) show(TICK_BOX); },
+        'after-interactive-callback': () => { asking = false; },
+      });
+    };
+    form.addEventListener('focusin', () => start().catch(() => {}), { once: true });
+    return {
+      async token() {
+        await start();
+        if (!token) {
+          if (asking) show(TICK_BOX);
+          // Someone who has to tick a box needs more time than an automatic check.
+          await new Promise((done) => {
+            waiting.push(done);
+            const giveUp = () => (asking ? setTimeout(giveUp, 5000) : done());
+            setTimeout(giveUp, 15000);
+          });
+        }
+        if (token) return token;
+        if (failed) this.again();
+        throw new Error('We couldn’t check that you’re a real person. Please try again, or reload the page.');
+      },
+      again() { token = ''; failed = false; if (widget !== undefined) window.turnstile.reset(widget); },
+    };
+  }
+
+  function setUpForm(id, action, extraFields, doneText) {
     const form = document.getElementById(id);
     if (!form) return;
     const status = form.querySelector('.notify-status');
     const button = form.querySelector('button[type=submit]');
     const show = (msg, kind) => { status.textContent = msg; status.dataset.kind = kind || ''; };
+    const check = visitorCheck(form, action, show);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const extra = extraFields(form);
@@ -246,11 +307,15 @@
       if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email)) { show('Please enter a valid email address.', 'error'); form.email.focus(); return; }
       if (!form.consent.checked) { show('Please tick the box so we can email you.', 'error'); return; }
       button.disabled = true; show('Signing you up…');
+      let sent = false;
       try {
+        const turnstile = await check.token();
+        show('Signing you up…');
+        sent = true;
         const res = await fetch(SIGNUP_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, consent: true, website: form.website.value, ...extra }),
+          body: JSON.stringify({ email, consent: true, website: form.website.value, turnstile, ...extra }),
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data?.error?.message || TRY_LATER);
@@ -262,13 +327,15 @@
       } catch (err) {
         // fetch() throws a TypeError with a technical message when there's no connection
         show(err instanceof TypeError ? TRY_LATER : err.message || TRY_LATER, 'error');
+        if (sent) check.again();
         button.disabled = false;
       }
     });
   }
-  setUpForm('notify-form', () => ({ source: 'website' }), '🐉 You’re on the list! We’ll email you when Dragon Den launches.');
+  setUpForm('notify-form', 'launch', () => ({ source: 'website' }), '🐉 You’re on the list! We’ll email you when Dragon Den launches.');
   setUpForm(
     'beta-form',
+    'beta',
     (form) => (form.games.value ? { list: 'beta', games: form.games.value } : { error: 'Please choose which cards you collect.' }),
     '🐉 Thanks for signing up to test! We’ll email you when your spot opens.',
   );
