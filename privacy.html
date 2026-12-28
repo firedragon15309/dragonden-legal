@@ -24,7 +24,7 @@
   <li><strong>Your wishlist.</strong> Cards you’re looking for, their finish, the price you’d pay if you enter one, and when you added them. Only you can see it.</li>
   <li><strong>Scan records.</strong> For each scan: when it happened, the result (for example “matched” or “not a card”), and its estimated processing cost. We use these to apply plan limits and control costs.</li>
   <li><strong>Launch and news sign-ups.</strong> If you sign up on dragondenapp.com to hear about the launch: your email address, the date you signed up, and the consent wording you agreed to. You don’t need an app account for this, and it isn’t linked to one.</li>
-  <li><strong>Beta tester sign-ups.</strong> If you ask to test the app on dragondenapp.com: your email address, which card games you collect, the date you signed up, the consent wording you agreed to, and when we invited you. This list is separate from launch and news sign-ups, and isn’t linked to an app account.</li>
+  <li><strong>Beta tester sign-ups.</strong> If you ask to test the app on dragondenapp.com: your email address, which card games you collect, whether you have an iPhone or an Android phone, the date you signed up, the consent wording you agreed to, and when we invited you. This list is separate from launch and news sign-ups, and isn’t linked to an app account.</li>
   <li><strong>Plan and usage.</strong> Whether you have Dragon Den Pro, when it renews or expires, and how many scans you’ve used this month. Subscription status comes from Apple through RevenueCat. We never receive your payment card or bank details.</li>
 </ul>
 <p>We do <strong>not</strong> collect your location, contacts or advertising identifier. We don’t show third-party ad banners, we don’t track you across other apps or websites, and we don’t sell or share your personal information.</p>
@@ -35,7 +35,7 @@
   <li>To apply plan limits (for example, free scans per month) and prevent abuse.</li>
   <li>To keep the service reliable and its costs under control.</li>
   <li>To answer you when you contact us.</li>
-  <li>If you signed up to test the app: to choose testers and email you about the beta, including an invite through Apple’s TestFlight.</li>
+  <li>If you signed up to test the app: to choose testers and email you about the beta, including an invite through Apple’s TestFlight or Google Play.</li>
   <li>If you signed up for launch news on our website: to email you when Dragon Den launches and, occasionally, news, tips and deals, including offers from other companies. We send these emails ourselves and don’t give your email address to those companies. Every email has an unsubscribe link, or email us and we’ll remove you.</li>
 </ul>
 
@@ -47,6 +47,7 @@
   <li><strong>RevenueCat</strong>: manages subscriptions. It receives an anonymous account ID and Apple purchase records.</li>
   <li><strong>Cloudflare</strong> (Turnstile): checks that website sign-ups come from real people, not bots. See “Our website” below.</li>
   <li><strong>Apple</strong>: Sign in with Apple and App Store payments. If we invite you to test the app, we give Apple your email address so TestFlight can send the invite.</li>
+  <li><strong>Google</strong>: if we invite you to test the app on Android, we give Google your email address so Google Play can let you install the test version.</li>
   <li><strong>Email delivery</strong>: sends your sign-in codes, and launch or news emails if you signed up for them.</li>
   <li><strong>Card data and price sources</strong> (TCGdex, Scryfall, JustTCG, PokemonPriceTracker): receive only card names, numbers and identifiers, never information about you.</li>
 </ul>
@@ -69,7 +70,7 @@
 <p>Deleting your account does not cancel an App Store subscription. Cancel it in your iPhone’s Settings → your name → Subscriptions.</p>
 
 <h2>Our website</h2>
-<p>dragondenapp.com doesn’t use cookies, analytics, ads or tracking across other websites. The site is hosted by GitHub Pages, which, like any web host, may briefly log technical details such as your IP address to keep the service running and secure. If you sign up for launch news or to test the app, the form sends only what you enter your consent and the result of the bot check to Supabase, as described above.</p>
+<p>dragondenapp.com doesn’t use cookies, analytics, ads or tracking across other websites. The site is hosted by GitHub Pages, which, like any web host, may briefly log technical details such as your IP address to keep the service running and secure. If you sign up for launch news or to test the app, the form sends only what you enter, your consent and the result of the bot check to Supabase, as described above.</p>
 <p><strong>Bot protection.</strong> When you start filling in a sign-up form, the page loads Cloudflare Turnstile, which checks that you’re a real person. Cloudflare receives technical details such as your IP address and browser type, but not the email address you enter. Cloudflare uses them to block bots and to improve its bot detection, as described in the <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</a>. If you don’t use a sign-up form, Turnstile isn’t loaded.</p>
 <p>To limit repeated sign-ups, we also keep a one-way scrambled code (a hash) made from your IP address. We don’t store the IP address itself, we keep the code separately from your sign-up, and we delete it after about a day.</p>
 

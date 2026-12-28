@@ -139,7 +139,7 @@
     <div class="wrap center">
       <p class="eyebrow">Now accepting beta testers</p>
       <h2>Try Dragon Den before anyone else.</h2>
-      <p class="notify-lede">Scan your own cards, tell us what works and what doesn’t, and help shape the app before it launches. Testing is free. For now, testing is on iPhone only: all you need is an iPhone and some Pokémon or Magic cards. On Android? <a href="#notify">Get an email when the app launches</a>.</p>
+      <p class="notify-lede">Scan your own cards, tell us what works and what doesn’t, and help shape the app before it launches. Testing is free. All you need is a phone and some Pokémon or Magic cards. iPhone testing is open now, and Android testing opens later.</p>
       <form class="notify-form" id="beta-form" novalidate>
         <fieldset class="beta-games">
           <legend>Which cards do you collect?</legend>
@@ -147,18 +147,24 @@
           <label><input type="radio" name="games" value="magic"><span>Magic</span></label>
           <label><input type="radio" name="games" value="both"><span>Both</span></label>
         </fieldset>
+        <fieldset class="beta-games">
+          <legend>Which phone do you have?</legend>
+          <label><input type="radio" name="phone" value="iphone"><span>iPhone</span></label>
+          <label><input type="radio" name="phone" value="android"><span>Android</span></label>
+          <label><input type="radio" name="phone" value="both"><span>Both</span></label>
+        </fieldset>
         <div class="notify-row">
           <label class="sr-only" for="beta-email">Email address for your invite</label>
           <input id="beta-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
           <button class="btn btn-primary" type="submit">Join the beta</button>
         </div>
         <!-- Keep this sentence identical to BETA_CONSENT_TEXT in supabase/functions/_shared/waitlist.ts -->
-        <label class="notify-consent"><input type="checkbox" name="consent" required> <span>Email me about testing Dragon Den, including a TestFlight invite from Apple. I have an iPhone and I’m 13 or older. I can leave any time.</span></label>
+        <label class="notify-consent"><input type="checkbox" name="consent" required> <span>Email me about testing Dragon Den, including an invite through Apple’s TestFlight or Google Play. I’m 13 or older. I can leave any time.</span></label>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div class="turnstile"></div>
         <p class="notify-status" role="status" aria-live="polite"></p>
       </form>
-      <p class="fineprint">We invite testers in small groups, so your invite may take a while. <a href="/privacy">Privacy Policy</a></p>
+      <p class="fineprint">We invite testers in small groups, so your invite may take a while. On Android, use the email of the Google account on your phone. <a href="/privacy">Privacy Policy</a></p>
     </div>
   </section>
 
@@ -337,7 +343,11 @@
   setUpForm(
     'beta-form',
     'beta',
-    (form) => (form.games.value ? { list: 'beta', games: form.games.value } : { error: 'Please choose which cards you collect.' }),
+    (form) => {
+      if (!form.games.value) return { error: 'Please choose which cards you collect.' };
+      if (!form.phone.value) return { error: 'Please choose which phone you have.' };
+      return { list: 'beta', games: form.games.value, phone: form.phone.value };
+    },
     '🐉 Thanks for signing up to test! We’ll email you when your spot opens.',
   );
 </script>
