@@ -1,0 +1,23 @@
+@font-face {font-family: Inter; src: url(/fonts/Inter_400Regular.woff2) format("woff2"); font-display: swap}
+@font-face {font-family: Inter; src: url(/fonts/Inter_600SemiBold.woff2) format("woff2"); font-weight: 600 800; font-display: swap}
+@font-face {font-family: Playfair; src: url(/fonts/PlayfairDisplay_700Bold.woff2) format("woff2"); font-weight: 700; font-display: swap}
+:root {
+  color-scheme: dark light;
+  --bg: #1a0f2f; --surface: #25183c; --alt: #201337; --border: #654a89;
+  --text: #fff8f2; --muted: #cfc2e3; --heading: #ffd7b0;
+  --accent: #ffb88a; --ink: #1a0f2f; --danger: #ff9b9b; --control: #a88acf;
+  --display: Playfair, Georgia, serif; --radius: 20px; --radius-sm: 12px;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fbf7ff; --surface: #fff; --alt: #f0e8fa; --border: #c8b7dd;
+    --text: #231536; --muted: #5e4d72; --heading: #43267a;
+    --accent: #5930a6; --ink: #fff; --danger: #a51d38; --control: #82659d;
+  }
+}
+* {box-sizing: border-box}
+body {margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; overflow-wrap: anywhere}
+a {color: var(--accent); text-underline-offset: 4px}
+a:hover {text-decoration-thickness: 2px}
+:focus-visible {outline: 3px solid var(--accent); outline-offset: 4px}
+h1,h2 {font: 700 clamp(2rem, 4vw, 3.1rem)/1.16 var(--display); color: var(--heading); text-wrap: balance}

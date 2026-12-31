@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dragon Den: Card Scanner · Scan your cards, know what they’re worth</title>
-<meta name="description" content="Dragon Den is a phone app that scans your Pokémon and Magic: The Gathering cards, builds your collection, and tracks what it’s worth with dated prices.">
+<title>Dragon Den · Trading card scanner and collection tracker</title>
+<meta name="description" content="Scan, organize and track the value of your Pokémon and Magic: The Gathering cards with Dragon Den. Sign up to test it on iPhone or Android.">
 <meta property="og:title" content="Dragon Den: Card Scanner">
-<meta property="og:description" content="Scan your Pokémon and Magic cards, build your collection, and track what it’s worth.">
+<meta property="og:description" content="Scan, organize and track the value of your Pokémon and Magic: The Gathering cards with Dragon Den. Sign up to test it on iPhone or Android.">
 <meta property="og:url" content="https://dragondenapp.com/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#120D0B">
+<meta name="theme-color" content="#1A0F2F">
 <!-- When the app is live, add Apple's Smart App Banner: <meta name="apple-itunes-app" content="app-id=YOUR_APP_ID"> -->
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -17,75 +17,84 @@
 <link rel="stylesheet" href="/landing.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="/"><img class="brand-mark" src="/img/icon-512.png" alt="" width="32" height="32">Dragon Den</a>
-    <nav class="nav-links" aria-label="Main">
+    <button type="button" id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+    <nav class="nav-links" id="navigation" aria-label="Main">
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a data-beta href="#beta">Beta</a>
+      <a href="#faq">FAQ</a>
       <a href="/support">Support</a>
     </nav>
-    <a class="btn btn-small appstore-link" data-appstore href="#get">Coming soon</a>
+    <a class="btn btn-small" data-beta href="#beta">Join the Beta</a>
   </div>
 </header>
 
-<main>
-  <section class="hero">
+<main id="main">
+  <section class="hero" aria-labelledby="tagline">
     <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <a class="beta-pill" data-beta href="#beta">Now accepting beta testers <span aria-hidden="true">→</span></a>
-        <p class="eyebrow">Pokémon TCG · Magic: The Gathering<br>More games coming soon</p>
-        <h1>Scan your cards.<br><span class="accent">Know what they’re worth.</span></h1>
-        <p class="lede">Point your phone at a card. Dragon Den identifies the exact printing, adds it to your collection, and tracks its price over time, so you always know what your binder is worth.</p>
-        <div class="cta-row" id="get">
-          <a class="btn btn-primary appstore-link" data-appstore href="#get">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M16.37 12.79c-.02-2.4 1.96-3.56 2.05-3.61-1.12-1.63-2.86-1.86-3.47-1.88-1.47-.15-2.88.87-3.63.87-.76 0-1.91-.85-3.14-.83-1.6.02-3.09.94-3.92 2.38-1.69 2.92-.43 7.23 1.2 9.6.8 1.16 1.75 2.45 2.99 2.41 1.21-.05 1.66-.77 3.12-.77 1.45 0 1.86.77 3.13.75 1.3-.02 2.12-1.17 2.9-2.34.93-1.34 1.3-2.65 1.32-2.72-.03-.01-2.52-.97-2.55-3.86ZM13.98 5.7c.65-.8 1.1-1.9.97-3-.94.04-2.1.64-2.77 1.43-.6.7-1.14 1.83-1 2.9 1.05.08 2.13-.54 2.8-1.33Z"/></svg>
-            <span data-appstore-label>Coming soon to iPhone and Android</span>
-          </a>
-          <a class="btn btn-ghost" href="#how">See how it works</a>
+      <div class="intro">
+        <p class="eyebrow" data-beta><span class="signal"></span> Now accepting beta testers</p>
+        <h1 id="tagline">Every card is<br>a treasure.<br><em>Discover yours.</em></h1>
+        <p class="lede">Scan, organize and track the value of your trading card collection. All in one place.</p>
+        <p class="games">Pokémon TCG and Magic: The Gathering. More games coming soon.</p>
+        <div class="actions" id="get">
+          <a data-beta class="btn" href="#beta">Join the Beta <span aria-hidden="true">→</span></a>
+          <a class="secondary" href="#how">See how it works <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="fineprint">Free to start: 10 AI scans a month and up to 60 cards. Coming soon to iPhone and Android.</p>
       </div>
-
-      <figure class="hero-phone">
-        <img src="/img/screen-collection.webp" width="312" height="659" alt="The Dragon Den Collection screen: a grid of illustrated cards, each with its value, and a total of $1,070.15 for 12 cards.">
-        <figcaption>Cards and prices shown are made up for illustration.</figcaption>
-      </figure>
+      <div class="fan" aria-hidden="true">
+        <div class="card stag"><span>Birchlight Stag</span></div>
+        <div class="card owl"><span>Tinwork Owl</span></div>
+        <div class="card whale"><span>Skyhaul Whale</span></div>
+        <i>✦</i><i>✦</i><i>✧</i>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="how">
-    <div class="wrap">
-      <h2>From binder to price in seconds</h2>
-      <ol class="steps">
-        <li><span class="step-num">1</span><h3>Snap</h3><p>Take a photo of any Pokémon or Magic card. One card at a time, no special setup.</p><img class="step-shot" src="/img/screen-scan.webp" width="272" height="330" loading="lazy" alt="The camera screen with a card lined up inside the frame."></li>
-        <li><span class="step-num">2</span><h3>Confirm</h3><p>AI reads the card, then we check it against the official card databases and show you the exact printing to confirm.</p><img class="step-shot" src="/img/screen-confirm.webp" width="272" height="330" loading="lazy" alt="The confirm screen, showing your photo next to the matching card."></li>
-        <li><span class="step-num">3</span><h3>Track</h3><p>It lands in your collection with its current price, and its value is tracked every day after that.</p><img class="step-shot" src="/img/screen-value.webp" width="272" height="330" loading="lazy" alt="The Value screen, with the collection’s total and a price chart."></li>
-      </ol>
-      <p class="fineprint center">Dragon Den reads Pokémon and Magic cards today. More card games are coming soon.</p>
+  <section id="how" class="section">
+    <div class="wrap steps">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>From the first scan to the full collection</h2>
+        <ol>
+          <li><h3>Scan a card</h3><p>Take a photo of a Pokémon or Magic card, choose one from your library or search by name for free.</p></li>
+          <li><h3>Confirm the printing</h3><p>Check the set and collector number. Choose the finish and condition, then add what you paid if you know it.</p></li>
+          <li><h3>Track its value</h3><p>See how prices change for a single card or your whole collection. Compare today’s estimate with what you paid.</p></li>
+        </ol>
+      </div>
+      <figure>
+        <img src="/img/demo-value.webp" width="390" height="624" loading="lazy" alt="Dragon Den Value screen showing a sample collection total and price history">
+        <figcaption>Example collection. The cards on this page and their prices are made up.</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="section alt" id="features">
     <div class="wrap">
-      <h2>Everything a collector needs, nothing they don’t</h2>
+      <p class="eyebrow">Features</p>
+      <h2>Inside Dragon Den</h2>
       <div class="grid">
-        <article class="feature"><span class="icon" aria-hidden="true">📸</span><h3>Scan, then verify</h3><p>Every AI read is matched against TCGdex and Scryfall, so you get the right set, number and finish instead of a guess.</p></article>
-        <article class="feature"><span class="icon" aria-hidden="true">💲</span><h3>Honest prices</h3><p>Every price shows its date and source. No data? We say “No price data,” never a fake $0.</p></article>
-        <article class="feature"><span class="icon" aria-hidden="true">📈</span><h3>Value over time</h3><p>Charts for your whole collection and each card, from one week to one year.</p></article>
-        <article class="feature"><span class="icon" aria-hidden="true">🔎</span><h3>Real sold listings</h3><p>One tap opens eBay’s sold listings for that card, so you can see what it actually sells for.</p></article>
-        <article class="feature"><span class="icon" aria-hidden="true">🗂️</span><h3>Bring your collection</h3><p>Import a CSV from TCGplayer, Collectr, ManaBox, Moxfield, Deckbox and more. Export yours any time.</p></article>
-        <article class="feature"><span class="icon" aria-hidden="true">🔒</span><h3>Private by design</h3><p>No ads, no tracking, no selling your data. Delete your account from the app whenever you want.</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10V4h6m6 0h6v6M3 14v6h6m6 0h6v-6M6 12h12"/></svg><h3>Scan and verify</h3><p>Check each match before saving. With Dragon Den Pro, scan a batch or capture up to nine cards in one photo.</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l4-5 4 3 6-8m-4 0h4v4"/></svg><h3>Price history</h3><p>See the source and date of each price, then check sold listings on eBay. Missing prices appear as “No price data.”</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><h3>Collection and binders</h3><p>Switch between grid and list views. Filter by game, set or condition. Group cards into private binders with Pro.</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21S2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-10 13-10 13Z"/></svg><h3>Wishlist</h3><p>Set a target price for the printing you want and see when its latest price meets your target.</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"/></svg><h3>Trades and sales</h3><p>Compare both sides of a trade, including cash. Record a sale and see your profit when you’ve logged the cost.</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 5h8v14H8zM2 12h6m8 0h6"/></svg><h3>Grading tools</h3><p>Record the company, grade and certificate number. Before you send a Pokémon card in, compare what it could sell for with the cost of grading.</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 15v6h16v-6M12 3v13m-5-5 5 5 5-5"/></svg><h3>CSV import and export</h3><p>Bring in a list from Collectr, TCGplayer, ManaBox and more. Review the matches before adding cards. Export a CSV any time.</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><h3>Private by design</h3><p>Your collection and card photos stay private to your account. You choose whether to share in-person sales for local prices.</p></article>
       </div>
     </div>
   </section>
 
   <section class="section" id="pricing">
     <div class="wrap">
-      <h2>Start free. Upgrade when your collection does.</h2>
-      <p class="section-lede">Card info, prices for ungraded cards and charts are free on every plan. Pro adds more AI scans, bulk scanning, graded Pokémon card prices and room for every card you own, sorted into binders.</p>
+      <h2>Choose your plan</h2>
+      <p class="section-lede">Card info, prices for ungraded cards and charts are free on every plan. Search by name as often as you like.</p>
       <div class="plans">
         <article class="plan">
           <h3>Free</h3>
@@ -100,10 +109,10 @@
           </ul>
         </article>
         <article class="plan plan-pro">
-          <p class="badge">Best for collectors</p>
-          <h3>Pro</h3>
+
+          <h3>Dragon Den Pro</h3>
           <p class="price">$4.99<span>/month</span></p>
-          <p class="price-alt">or $39.99/year: save 33%</p>
+          <p class="price-alt">or $39.99/year</p>
           <ul>
             <li><strong>500 AI scans a month</strong></li>
             <li><strong>Bulk scanning</strong>: card after card, or up to 9 in one photo</li>
@@ -114,15 +123,15 @@
           </ul>
         </article>
       </div>
-      <p class="fineprint center">Pro is an auto-renewing subscription billed through your phone’s app store. Cancel any time in your subscription settings there. Prices in US dollars.</p>
+      <p class="fineprint center">Pro is an auto-renewing subscription billed through your phone’s app store. Cancel any time in your subscription settings there. Example US prices. Check your store for current pricing and availability.</p>
     </div>
   </section>
 
   <section class="section alt" id="beta" data-beta>
     <div class="wrap center">
       <p class="eyebrow">Now accepting beta testers</p>
-      <h2>Try Dragon Den before anyone else.</h2>
-      <p class="notify-lede">Scan your own cards, tell us what works and what doesn’t, and help shape the app before it launches. Testing is free. All you need is a phone and some Pokémon or Magic cards. iPhone testing is open now, and Android testing opens later.</p>
+      <h2>Join the Beta</h2>
+      <p class="notify-lede">Scan your own cards, tell us what works and what doesn’t, and help shape the app before it launches. Testing is free. All you need is a phone and some Pokémon or Magic cards. iPhone testing is open now, and Android testing opens later. You can sign up for either today.</p>
       <form class="notify-form" id="beta-form" novalidate>
         <fieldset class="beta-games">
           <legend>Which cards do you collect?</legend>
@@ -139,7 +148,7 @@
         <div class="notify-row">
           <label class="sr-only" for="beta-email">Email address for your invite</label>
           <input id="beta-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
-          <button class="btn btn-primary" type="submit">Join the beta</button>
+          <button class="btn btn-primary" type="submit">Join the Beta</button>
         </div>
         <!-- Keep this sentence identical to BETA_CONSENT_TEXT in supabase/functions/_shared/waitlist.ts -->
         <label class="notify-consent"><input type="checkbox" name="consent" required> <span>Email me about testing Dragon Den, including an invite through Apple’s TestFlight or Google Play. I’m 13 or older. I can leave any time.</span></label>
@@ -151,10 +160,20 @@
     </div>
   </section>
 
+  <section class="section" id="faq">
+    <div class="wrap questions">
+      <h2>Common questions</h2>
+      <details data-beta><summary>Can I join on iPhone or Android?</summary><p>You can sign up for both. iPhone testing is open now, and invites go out in small groups through TestFlight. Android testing opens later, through Google Play.</p></details>
+      <details><summary>What if a scan finds the wrong card?</summary><p>Choose another printing or search by name. Check the set, number and finish before saving.</p></details>
+      <details><summary>Are prices guaranteed?</summary><p>No. Prices are estimates for a specific printing and finish. Condition and demand affect what a buyer will pay.</p></details>
+      <a class="secondary" href="/support">Visit support <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
   <section class="section cta-final" id="notify">
     <div class="wrap center">
-      <h2>Your collection, finally counted.</h2>
-      <p class="notify-lede">Dragon Den is coming soon to iPhone and Android. Leave your email and we’ll tell you the day it launches, then send occasional card news, tips and deals.</p>
+      <h2>Get launch updates</h2>
+      <p class="notify-lede">Prefer to wait for launch? This list is separate from the beta. Leave your email and we’ll tell you the day it launches, then send occasional card news, tips and deals.</p>
       <form class="notify-form" id="notify-form" novalidate>
         <div class="notify-row">
           <label class="sr-only" for="notify-email">Email address</label>
@@ -177,6 +196,7 @@
     <div>
       <a class="brand" href="/"><img class="brand-mark" src="/img/icon-512.png" alt="" width="32" height="32">Dragon Den</a>
       <p class="muted">Scan, collect and track your trading cards.</p>
+      <a data-appstore href="#notify">Get notified at launch</a>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <a href="/support">Support</a>
@@ -191,6 +211,25 @@
   </div>
 </footer>
 
+<script>
+  const menuButton = document.getElementById('menu');
+  function setMenu(open) {
+    menuButton.setAttribute('aria-expanded', String(open));
+  }
+  menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', e => {
+    if (!menuButton.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+  document.querySelector('.nav').addEventListener('focusout', e => {
+    if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false);
+  });
+</script>
 <script>
   // ── App Store link ────────────────────────────────────────────────────────
   // Paste the App Store URL here once the app is live (e.g. https://apps.apple.com/us/app/…/id1234567890).
