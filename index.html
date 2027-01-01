@@ -43,7 +43,7 @@
         <p class="lede">Scan, organize and track the value of your trading card collection. All in one place.</p>
         <p class="games">Pokémon TCG and Magic: The Gathering. More games coming soon.</p>
         <div class="actions" id="get">
-          <a data-beta class="btn" href="#beta">Join the Beta <span aria-hidden="true">→</span></a>
+          <a data-beta class="btn" href="#beta">Become a Founding Collector <span aria-hidden="true">→</span></a>
           <a class="secondary" href="#how">See how it works <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -130,8 +130,19 @@
   <section class="section alt" id="beta" data-beta>
     <div class="wrap center">
       <p class="eyebrow">Now accepting beta testers</p>
-      <h2>Join the Beta</h2>
-      <p class="notify-lede">Scan your own cards, tell us what works and what doesn’t, and help shape the app before it launches. Testing is free. All you need is a phone and some Pokémon or Magic cards. iPhone testing is open now, and Android testing opens later. You can sign up for either today.</p>
+      <h2>Become a Founding Collector</h2>
+      <p class="notify-lede">Founding Collectors are our beta testers. Scan your own cards, tell us what works and what doesn’t, and help shape the app before it launches. Testing is free. All you need is a phone and some Pokémon or Magic cards. iPhone testing is open now, and Android testing opens later. You can sign up for either today.</p>
+      <div class="beta-terms">
+        <h3>Before you join</h3>
+        <ul>
+          <li>It’s a test version. Expect bugs, and features that change or disappear.</li>
+          <li>Keep your own copy of anything important. Your collection could be lost during testing.</li>
+          <li>Testing is voluntary and unpaid. Apple doesn’t charge for Pro in a TestFlight version, and it doesn’t carry over to the public app.</li>
+          <li>We can use your feedback to improve Dragon Den.</li>
+          <li>You must be 13 or older. Under 18, you need a parent or guardian’s permission.</li>
+        </ul>
+        <p><a href="/beta-terms">Read the full Beta Tester Terms</a></p>
+      </div>
       <form class="notify-form" id="beta-form" novalidate>
         <fieldset class="beta-games">
           <legend>Which cards do you collect?</legend>
@@ -148,15 +159,16 @@
         <div class="notify-row">
           <label class="sr-only" for="beta-email">Email address for your invite</label>
           <input id="beta-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
-          <button class="btn btn-primary" type="submit">Join the Beta</button>
         </div>
         <!-- Keep this sentence identical to BETA_CONSENT_TEXT in supabase/functions/_shared/waitlist.ts -->
         <label class="notify-consent"><input type="checkbox" name="consent" required> <span>Email me about testing Dragon Den, including an invite through Apple’s TestFlight or Google Play. I’m 13 or older. I can leave any time.</span></label>
+        <label class="notify-consent"><input type="checkbox" name="terms" required> <span>I’ve read and agree to the <a href="/beta-terms" target="_blank">Beta Tester Terms</a>.</span></label>
+        <button class="btn btn-primary beta-submit" type="submit">Become a Founding Collector</button>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div class="turnstile"></div>
         <p class="notify-status" role="status" aria-live="polite"></p>
       </form>
-      <p class="fineprint">We invite testers in small groups, so your invite may take a while. On Android, use the email of the Google account on your phone. <a href="/privacy">Privacy Policy</a></p>
+      <p class="fineprint">We invite testers in small groups, so your invite may take a while. Signing up doesn’t guarantee a spot. On Android, use the email of the Google account on your phone. <a href="/privacy">Privacy Policy</a></p>
     </div>
   </section>
 
@@ -335,6 +347,7 @@
       const email = form.email.value.trim();
       if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email)) { show('Please enter a valid email address.', 'error'); form.email.focus(); return; }
       if (!form.consent.checked) { show('Please tick the box so we can email you.', 'error'); return; }
+      if (form.terms && !form.terms.checked) { show('Please read and agree to the Beta Tester Terms.', 'error'); return; }
       button.disabled = true; show('Signing you up…');
       let sent = false;
       try {
@@ -376,7 +389,7 @@
       if (!form.phone.value) return { error: 'Please choose which phone you have.' };
       return { list: 'beta', games: form.games.value, phone: form.phone.value };
     },
-    'Thanks for signing up to test! We’ll email you when your spot opens.',
+    'Thanks for signing up as a Founding Collector! We’ll email you when your spot opens.',
   );
 </script>
 </body>
