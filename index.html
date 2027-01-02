@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dragon Den · Trading card scanner and collection tracker</title>
-<meta name="description" content="Scan, organize and track the value of your Pokémon and Magic: The Gathering cards with Dragon Den. Sign up to test it on iPhone or Android.">
+<meta name="description" content="Scan, organize and track the value of your Pokémon, Magic: The Gathering, Disney Lorcana and One Piece cards with Dragon Den. Sign up to test it on iPhone or Android.">
 <meta property="og:title" content="Dragon Den">
-<meta property="og:description" content="Scan, organize and track the value of your Pokémon and Magic: The Gathering cards with Dragon Den. Sign up to test it on iPhone or Android.">
+<meta property="og:description" content="Scan, organize and track the value of your Pokémon, Magic: The Gathering, Disney Lorcana and One Piece cards with Dragon Den. Sign up to test it on iPhone or Android.">
 <meta property="og:url" content="https://dragondenapp.com/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1A0F2F">
@@ -46,7 +46,7 @@
         <p class="eyebrow" data-beta><span class="signal"></span> Now accepting beta testers</p>
         <h1 id="tagline">Every card is<br>a treasure.<br><em>Discover yours.</em></h1>
         <p class="lede">Scan, organize and track the value of your trading card collection. All in one place.</p>
-        <p class="games">Pokémon TCG and Magic: The Gathering. More games coming soon.</p>
+        <p class="games">Pokémon TCG, Magic: The Gathering, Disney Lorcana and One Piece Card Game (Beta). More games coming soon.</p>
         <div class="actions" id="get">
           <a data-beta class="btn" href="#beta">Become a Founding Collector <span aria-hidden="true">→</span></a>
           <a class="secondary" href="#how">See how it works <span aria-hidden="true">↓</span></a>
@@ -67,10 +67,11 @@
         <p class="eyebrow">How it works</p>
         <h2>From the first scan to the full collection</h2>
         <ol>
-          <li><h3>Scan a card</h3><p>Take a photo of a Pokémon or Magic card, choose one from your library or search by name for free.</p></li>
+          <li><h3>Scan a card</h3><p>Take a photo of a Pokémon, Magic, Lorcana or One Piece card, choose one from your library or search by name for free.</p></li>
           <li><h3>Confirm the printing</h3><p>Check the set and collector number. Choose the finish and condition, then add what you paid if you know it.</p></li>
           <li><h3>Track its value</h3><p>See how prices change for a single card or your whole collection. Compare today’s estimate with what you paid.</p></li>
         </ol>
+        <p class="fineprint">One Piece is in beta: you can scan, search and track prices, but there are no official card pictures yet. You can add your own photo.</p>
       </div>
       <figure>
         <img src="/img/demo-value.webp" width="390" height="624" loading="lazy" alt="Dragon Den Value screen showing a sample collection total and price history">
@@ -132,7 +133,7 @@
     <div class="wrap center">
       <p class="eyebrow">Now accepting beta testers</p>
       <h2>Become a Founding Collector</h2>
-      <p class="notify-lede">Founding Collectors are our beta testers. Scan your own cards, tell us what works and what doesn’t, and help shape the app before it launches. Testing is free. All you need is a phone and some Pokémon or Magic cards. iPhone testing is open now, and Android testing opens later. You can sign up for either today.</p>
+      <p class="notify-lede">Founding Collectors are our beta testers. Scan your own cards, tell us what works and what doesn’t, and help shape the app before it launches. Testing is free. All you need is a phone and some Pokémon, Magic, Lorcana or One Piece cards. iPhone testing is open now, and Android testing opens later. You can sign up for either today.</p>
       <div class="beta-terms">
         <h3>Before you join</h3>
         <ul>
@@ -145,11 +146,12 @@
         <p><a href="/beta-terms">Read the full Beta Tester Terms</a></p>
       </div>
       <form class="notify-form" id="beta-form" novalidate>
-        <fieldset class="beta-games">
-          <legend>Which cards do you collect?</legend>
-          <label><input type="radio" name="games" value="pokemon"><span>Pokémon</span></label>
-          <label><input type="radio" name="games" value="magic"><span>Magic</span></label>
-          <label><input type="radio" name="games" value="both"><span>Both</span></label>
+        <fieldset class="beta-games four">
+          <legend>Which cards do you collect? Pick all that apply.</legend>
+          <label><input type="checkbox" name="games" value="pokemon"><span>Pokémon</span></label>
+          <label><input type="checkbox" name="games" value="magic"><span>Magic</span></label>
+          <label><input type="checkbox" name="games" value="lorcana"><span>Lorcana</span></label>
+          <label><input type="checkbox" name="games" value="onepiece"><span>One Piece (Beta)</span></label>
         </fieldset>
         <fieldset class="beta-games">
           <legend>Which phone do you have?</legend>
@@ -219,7 +221,7 @@
     </nav>
   </div>
   <div class="wrap legal-note">
-    <p>Dragon Den is an independent app and is not affiliated with, endorsed or sponsored by The Pokémon Company, Nintendo, Creatures, GAME FREAK, Wizards of the Coast, Hasbro, TCGplayer, eBay, Scryfall, TCGdex, Collectr, ManaBox, Moxfield, Deckbox or Dragon Shield. Other app names are mentioned only to describe file compatibility. Card names and images are trademarks of their respective owners. Card data from TCGdex and Scryfall; prices from JustTCG and Scryfall. Apple, iPhone and the App Store are trademarks of Apple Inc. Android is a trademark of Google LLC.</p>
+    <p>Dragon Den is an independent app and is not affiliated with, endorsed or sponsored by The Pokémon Company, Nintendo, Creatures, GAME FREAK, Wizards of the Coast, Hasbro, Disney, Ravensburger, Bandai, Shueisha, Toei Animation, TCGplayer, eBay, Scryfall, TCGdex, Lorcast, JustTCG, Collectr, ManaBox, Moxfield, Deckbox or Dragon Shield. Other app names are mentioned only to describe file compatibility. Card names and images are trademarks of their respective owners. Card data from TCGdex, Scryfall, Lorcast and JustTCG; prices from JustTCG and Scryfall. Apple, iPhone and the App Store are trademarks of Apple Inc. Android is a trademark of Google LLC.</p>
     <p>© <span id="year">2026</span> Dragon Den. Operated by Hamilton Venture Group, LLC.</p>
   </div>
 </footer>
@@ -386,9 +388,10 @@
     'beta-form',
     'beta',
     (form) => {
-      if (!form.games.value) return { error: 'Please choose which cards you collect.' };
+      const games = [...form.querySelectorAll('[name=games]:checked')].map((box) => box.value);
+      if (!games.length) return { error: 'Please choose which cards you collect.' };
       if (!form.phone.value) return { error: 'Please choose which phone you have.' };
-      return { list: 'beta', games: form.games.value, phone: form.phone.value };
+      return { list: 'beta', games, phone: form.phone.value };
     },
     'Thanks for signing up as a Founding Collector! We’ll email you when your spot opens.',
   );
